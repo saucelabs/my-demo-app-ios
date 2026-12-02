@@ -943,7 +943,7 @@
 		};
 		710B804930A2047C00FF59F2 /* XCRemoteSwiftPackageReference "visual-apple" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "git@github.com:saucelabs/visual-apple.git";
+			repositoryURL = "https://github.com/saucelabs/visual-apple";
 			requirement = {
 				kind = versionRange;
 				maximumVersion = 1.0.0;

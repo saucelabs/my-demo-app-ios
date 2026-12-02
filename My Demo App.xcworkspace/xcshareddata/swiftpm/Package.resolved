@@ -1,5 +1,5 @@
 {
-  "originHash" : "18b1aeb15c5cf08b7baa29cfa823fcfa5237e2e41c7e4f89cc233385b3b94005",
+  "originHash" : "e2f5b1783ac691c5eb37067c6c4e0ab9538775c363b00c0b728a11df23b2d0ae",
   "pins" : [
     {
       "identity" : "backtrace-cocoa",
@@ -49,10 +49,10 @@
     {
       "identity" : "visual-apple",
       "kind" : "remoteSourceControl",
-      "location" : "git@github.com:saucelabs/visual-apple.git",
+      "location" : "https://github.com/saucelabs/visual-apple",
       "state" : {
-        "revision" : "a69966197d46c3f2142b17e2423f5df1fd48bef3",
-        "version" : "0.1.0"
+        "revision" : "cd30cf55cf9faf54f4268c0039ca6ba1bbc7f982",
+        "version" : "0.1.2"
       }
     }
   ],
