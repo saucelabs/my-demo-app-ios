@@ -51,8 +51,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/saucelabs/visual-apple",
       "state" : {
-        "revision" : "c229a12047aef70ccf5e85632560af89552318f5",
-        "version" : "0.1.3"
+        "revision" : "85defd78f1185fec696cfe475527c20c1c609287",
+        "version" : "0.1.4"
       }
     }
   ],
