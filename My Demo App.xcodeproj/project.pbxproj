@@ -947,7 +947,7 @@
 			requirement = {
 				kind = versionRange;
 				maximumVersion = 1.0.0;
-				minimumVersion = 0.1.3;
+				minimumVersion = 0.1.4;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

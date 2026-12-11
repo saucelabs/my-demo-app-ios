@@ -24,24 +24,16 @@ class VisualTest: MyDemoAppTestBase {
         ))
     }
 
-    // The status bar clock changes on every run, so leave it out of the comparison.
-    // The status bar belongs to SpringBoard, not the app, and its height depends on the device.
-    @MainActor
-    var statusBar: XCUIElement { XCUIApplication(bundleIdentifier: "com.apple.springboard").statusBars.firstMatch }
-
     @MainActor
     func testCatalogToCheckout() async throws {
         // Catalog
         XCTAssert(PageObject().catalogScreen.waitForExistence(timeout: 2))
-        try await visual.sauceVisualCheck("Catalog", options: VisualCheckOptions(
-            ignoreElements: [statusBar]
-        ))
+        try await visual.sauceVisualCheck("Catalog")
 
         // Product details, with the element tree so the dashboard shows which element changed
         PageObject().selectItemByName(itemName: productSelector).firstMatch.tap()
         XCTAssert(PageObject().detailsPageOf(productName: backPack).waitForExistence(timeout: 2))
         try await visual.sauceVisualCheck("Product details", options: VisualCheckOptions(
-            ignoreElements: [statusBar],
             captureDom: true
         ))
 
@@ -50,16 +42,13 @@ class VisualTest: MyDemoAppTestBase {
         PageObject().cartButton.tap()
         XCTAssert(PageObject().cartDetailsPageOf(productName: backPack).waitForExistence(timeout: 2))
         try await visual.sauceVisualCheck("Cart", options: VisualCheckOptions(
-            ignoreElements: [statusBar],
             captureDom: true
         ))
 
         // Checkout without logging in opens the Login page
         PageObject().cartScreen.buttons["ProceedToCheckout"].tap()
         XCTAssert(app.staticTexts["Select a username from the list below"].waitForExistence(timeout: 2))
-        try await visual.sauceVisualCheck("Login", options: VisualCheckOptions(
-            ignoreElements: [statusBar]
-        ))
+        try await visual.sauceVisualCheck("Login")
 
         // Snapshot only the Login button, with its element tree
         let loginButton = app.buttons["Login"].firstMatch
@@ -86,7 +75,9 @@ class VisualTest: MyDemoAppTestBase {
     // VISUAL_CHECK=true to log in as visual@example.com and see a diff: for that user
     // the app gives products random prices, swaps two product images and centres the title.
     var user: String {
-        (ProcessInfo.processInfo.environment["VISUAL_CHECK"] ?? "").isEmpty ? "bob@example.com" : "visual@example.com"
+        let enabled = ProcessInfo.processInfo.environment["VISUAL_CHECK"]?
+            .trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "true"
+        return enabled ? "visual@example.com" : "bob@example.com"
     }
 
     @MainActor
@@ -99,7 +90,6 @@ class VisualTest: MyDemoAppTestBase {
         XCTAssert(PageObject().catalogScreen.waitForExistence(timeout: 2))
 
         try await visual.sauceVisualCheck("Catalog - login", options: VisualCheckOptions(
-            ignoreElements: [statusBar],
             captureDom: true
         ))
     }
